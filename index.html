@@ -442,6 +442,13 @@ body.gf-panel-open #app{ visibility:hidden; }
       <button class="filter-btn" onclick="filterOrders('due',this)">Due</button>
       <button class="filter-btn" onclick="filterOrders('paid',this)">Paid</button>
     </div>
+    <div id="vos-search-wrap" style="position:relative;margin-bottom:12px;">
+      <input id="vos-search" type="text" inputmode="search" autocomplete="off" placeholder="🔍 Search house / flat / phone"
+        oninput="vosSearch(this.value)"
+        style="width:100%;box-sizing:border-box;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:12px 44px 12px 14px;font-size:16px;font-weight:600;font-family:inherit;color:var(--ink);">
+      <button id="vos-search-x" onclick="vosSearch('');document.getElementById('vos-search').value='';document.getElementById('vos-search').focus();"
+        style="display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--muted,#888);color:#fff;border:none;border-radius:50%;width:30px;height:30px;font-size:15px;font-weight:700;cursor:pointer;">✕</button>
+    </div>
     <div id="orders-list"></div>
   </div>
 
@@ -1739,12 +1746,12 @@ let STATE = {
    order follows automatically, because there is only one copy of it.
    ═══════════════════════════════════════════════════════════════════ */
 const FS_CONFIG = {
-  apiKey: "AIzaSyAI8NvjxdcmoG2UinhJ0LZ0EdL18b-foZ0",
-  authDomain: "gaavnfresh-sales.firebaseapp.com",
-  projectId: "gaavnfresh-sales",
-  storageBucket: "gaavnfresh-sales.firebasestorage.app",
-  messagingSenderId: "974451495449",
-  appId: "1:974451495449:web:3985b05c49e52b5fbad088"
+  apiKey: "demo-not-used",
+  authDomain: "demo-not-used",
+  projectId: "demo-not-used",
+  storageBucket: "demo-not-used",
+  messagingSenderId: "demo-not-used",
+  appId: "demo-not-used"
 };
 const LS_FS_READS='gf_fs_reads';
 const FS_LOGIN_DOMAIN='@gaavnfresh.invalid';
@@ -4462,6 +4469,24 @@ function renderOrdersList() {
     orders = orders.filter(o=>o.status!=='draft');
   }
   if(currentFilter!=='all') orders = orders.filter(o=>o.status===currentFilter);
+  /* VillageOS demo: search by house name, flat no. or phone. The delivery
+     person sees only TODAY's order for the houses found, so he can deliver
+     out of route order; owner/sales see every date for that house. */
+  const _vq = (window.VOS_Q||'').trim().toLowerCase();
+  if(_vq){
+    const _vqd = _vq.replace(/[\s-]/g,'');
+    orders = orders.filter(o=>{
+      const t=((o.customerName||'')+' '+(o.customerPhone||'')).toLowerCase();
+      return t.includes(_vq) || t.replace(/[\s-]/g,'').includes(_vqd);
+    });
+    if(STATE.role==='delivery') orders = orders.filter(o=>((o.date&&o.date!=='undefined')?o.date:TODAY_KEY)===TODAY_KEY);
+    if(!orders.length){
+      const _mr = (STATE.role==='delivery' && typeof delLangIsMR==='function' && delLangIsMR());
+      document.getElementById('orders-list').innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><p>'
+        +(_mr?'"'+_vq+'" — आज यासाठी डिलिव्हरी नाही':'No delivery today for "'+_vq+'"')+'</p></div>';
+      return;
+    }
+  }
 
   const list = document.getElementById('orders-list');
 
@@ -5935,7 +5960,7 @@ function openPaymentModal(orderId) {
 function selectPayMode(btn,mode) {
   document.querySelectorAll('.pay-mode-btn').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected'); btn.dataset.mode=mode;
-  document.getElementById('cheque-field').style.display=mode==='cheque'?'block':'none';
+  var _cf=document.getElementById('cheque-field'); if(_cf) _cf.style.display=mode==='cheque'?'block':'none';
 }
 
 function savePayment(orderId) {
@@ -6482,7 +6507,7 @@ function assignInvoiceNo(orderId, dateStr){
   var ck='gf_inv_ctr_'+fy.replace('-','');
   var n=(parseInt(localStorage.getItem(ck),10)||0)+1;
   localStorage.setItem(ck, String(n));
-  var no='GF/'+fy+'/'+('0000'+n).slice(-4);
+  var no='DD/'+fy+'/'+('0000'+n).slice(-4);
   m[orderId]=no; _invMapSave(m);
   return no;
 }
@@ -6611,6 +6636,7 @@ function buildInvoicePDF(o, invNo, withGST, gstRate){
   y+=4; doc.text('Payment terms: '+(cfg.label||((cfg.days||0)+' days'))+'. Goods once sold are not returnable.', margin, y);
   doc.setTextColor(0);
   var fname='Invoice_'+invNo.replace(/[\/]/g,'-')+'_'+String(o.customerName||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,14)+'.pdf';
+  if(window.VOS_INV_CAPTURE){ window.VOS_LAST_PDF={blob:doc.output('blob'),fname:fname}; return; }
   doc.save(fname);
   if(typeof showToast==='function') showToast('🧾 Invoice '+invNo+' generated');
   if(typeof renderOrdersList==='function') renderOrdersList();
@@ -15587,10 +15613,10 @@ try{ document.addEventListener('visibilitychange', function(){ if(document.hidde
 (function(){
   window.fsReadsOn=function(){ return false; };
   window.checkForAppUpdate=function(){};
-  var css=document.createElement('style'); css.textContent='#orc-banner,#online-indicator{display:none!important}'; document.head.appendChild(css);
+  var css=document.createElement('style'); css.textContent='#orc-banner,#online-indicator,.sync-badge.sync-pending{display:none!important}'; document.head.appendChild(css);
   try{ Object.assign(MR_DELIVERY,{'Cow Milk':'गाईचे दूध','Buffalo Milk':'म्हशीचे दूध','Daily quantity':'रोजचे दूध','L':'लि.'}); }catch(e){}
   function paintBrand(){ var l=document.querySelector('.logo'); if(l&&l.textContent.indexOf('VillageOS')<0){ l.textContent='VillageOS'; l.style.fontSize='20px'; }
-    var b=document.getElementById('build-stamp'); if(b) b.textContent='Milk demo v4'; }
+    var b=document.getElementById('build-stamp'); if(b) b.textContent='Milk demo v6'; }
   function mrMilk(){ try{ if(STATE.role!=='delivery'||!delLangIsMR()) return;
       var MAP={'Cow Milk':'गाईचे दूध','Buffalo Milk':'म्हशीचे दूध'};
       document.querySelectorAll('#screen-orders *, #screen-home *, #screen-dues *, .modal-overlay.open *').forEach(function(el){
@@ -15708,6 +15734,108 @@ try{ document.addEventListener('visibilitychange', function(){ if(document.hidde
         +'<button onclick="vosSetStanding(\''+id+'\')" style="flex:1;min-width:140px;background:#fff;color:#1E5631;border:1.5px solid #1E5631;border-radius:8px;padding:10px;font-size:13px;font-weight:700;">🔁 रोजचे दूध: गाय '+(st.cm||0)+' लि. · म्हैस '+(st.bm||0)+' लि.</button>';
       if(card) card.appendChild(box); }catch(e){}
     return r; };
+})();
+
+/* VillageOS demo v5: client search on the orders / deliveries screen */
+window.VOS_Q='';
+function vosSearch(q){
+  window.VOS_Q=q||'';
+  var x=document.getElementById('vos-search-x'); if(x) x.style.display=window.VOS_Q?'block':'none';
+  try{ renderOrdersList(); }catch(e){ console.error(e); }
+}
+setInterval(function(){
+  var i=document.getElementById('vos-search'); if(!i) return;
+  var mr=(typeof STATE!=='undefined' && STATE.role==='delivery' && typeof delLangIsMR==='function' && delLangIsMR());
+  var p=mr?'🔍 घर / फ्लॅट / फोन शोधा':'🔍 Search house / flat / phone';
+  if(i.placeholder!==p) i.placeholder=p;
+},700);
+
+/* VillageOS demo v6: after delivery, send the bill of supply on WhatsApp */
+function _vosMR(){ return (STATE.role==='delivery' && typeof delLangIsMR==='function' && delLangIsMR()); }
+function _vosItemName(n,mr){ if(!mr) return n; return n==='Cow Milk'?'गाईचे दूध':n==='Buffalo Milk'?'म्हशीचे दूध':n; }
+function _vosOutstanding(o){
+  return (STATE.orders||[]).filter(function(x){return x.customerId===o.customerId && (x.status==='due'||x.status==='partial'||x.status==='delivered');})
+    .reduce(function(s,x){ var paid=(x.payment&&x.payment.received)?(x.payment.amount||0):0; return s+Math.max(0,(x.total||0)-paid); },0);
+}
+function vosDelBillText(o){
+  var mr=_vosMR(); var invNo=assignInvoiceNo(o.id,o.date);
+  var d=new Date((o.date||TODAY_KEY)+'T00:00:00').toLocaleDateString('en-GB');
+  var paid=(o.payment&&o.payment.received)?(o.payment.amount||0):0;
+  var bal=Math.max(0,(o.total||0)-paid); var due=_vosOutstanding(o);
+  var L=[];
+  var nm=String(o.customerName||'').split('—')[0].trim();
+  if(mr){
+    L.push('नमस्कार '+nm+' 🙏','*डेमो डेअरी — बिल ऑफ सप्लाय*','बिल क्र.: '+invNo+' · दिनांक: '+d,'');
+    (o.items||[]).forEach(function(it){ L.push(_vosItemName(it.name,true)+': '+it.qty+' लि. × ₹'+it.rate+' = ₹'+(it.amount||0).toLocaleString('en-IN')); });
+    L.push('','*एकूण: ₹'+(o.total||0).toLocaleString('en-IN')+'*');
+    L.push(paid>0?('मिळाले: ₹'+paid.toLocaleString('en-IN')+(bal>0?' · बाकी: ₹'+bal.toLocaleString('en-IN'):' ✅')):'आजचे बाकी: ₹'+bal.toLocaleString('en-IN'));
+    if(due>0) L.push('एकूण थकबाकी (आजपर्यंत): ₹'+due.toLocaleString('en-IN'));
+    if(due>0) L.push('','UPI ने भरा: '+gfPayLink(due));
+    L.push('','धन्यवाद 🙏 — डेमो डेअरी');
+  } else {
+    L.push('Hello '+nm+' 🙏','*Demo Dairy — Bill of Supply*','Bill No: '+invNo+' · Date: '+d,'');
+    (o.items||[]).forEach(function(it){ L.push(it.name+': '+it.qty+' L × ₹'+it.rate+' = ₹'+(it.amount||0).toLocaleString('en-IN')); });
+    L.push('','*Total: ₹'+(o.total||0).toLocaleString('en-IN')+'*');
+    L.push(paid>0?('Received: ₹'+paid.toLocaleString('en-IN')+(bal>0?' · Balance: ₹'+bal.toLocaleString('en-IN'):' ✅')):'Due today: ₹'+bal.toLocaleString('en-IN'));
+    if(due>0) L.push('Total outstanding till date: ₹'+due.toLocaleString('en-IN'));
+    if(due>0) L.push('','Pay by UPI: '+gfPayLink(due));
+    L.push('','Thank you 🙏 — Demo Dairy');
+  }
+  return L.join('\n');
+}
+function vosBillWAUrl(o){
+  var ph=String(o.customerPhone||'').replace(/\D/g,''); if(ph.length===10) ph='91'+ph;
+  return 'https://wa.me/'+ph+'?text='+encodeURIComponent(vosDelBillText(o));
+}
+function vosSendBillWA(id){
+  var o=(STATE.orders||[]).find(function(x){return x.id===id;}); if(!o) return;
+  var u=vosBillWAUrl(o); window.VOS_LAST_WA=u;
+  try{ var m=_invMap&&_invMap(); }catch(e){}
+  window.open(u,'_blank'); vosCloseSend();
+}
+async function vosSendBillPDF(id){
+  var o=(STATE.orders||[]).find(function(x){return x.id===id;}); if(!o) return;
+  var invNo=assignInvoiceNo(o.id,o.date);
+  window.VOS_INV_CAPTURE=true; window.VOS_LAST_PDF=null;
+  try{ buildInvoicePDF(o,invNo,false,0); } catch(e){ console.error(e); } finally{ window.VOS_INV_CAPTURE=false; }
+  var P=window.VOS_LAST_PDF; if(!P){ showToast('PDF error'); return; }
+  var file=new File([P.blob],P.fname,{type:'application/pdf'});
+  try{
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:P.fname, text:vosDelBillText(o)});
+      vosCloseSend(); return;
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(P.blob); a.download=P.fname; document.body.appendChild(a); a.click(); a.remove();
+  showToast(_vosMR()?'हा फोन थेट शेअर करू शकत नाही — PDF सेव्ह केली':'This phone cannot share files — PDF saved');
+}
+function vosCloseSend(){ var w=document.getElementById('vos-send-ov'); if(w) w.remove(); }
+function vosSendBill(id){
+  var o=(STATE.orders||[]).find(function(x){return x.id===id;}); if(!o) return;
+  vosCloseSend(); var mr=_vosMR();
+  var w=document.createElement('div'); w.id='vos-send-ov';
+  w.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:flex-end;justify-content:center;';
+  var ph=o.customerPhone?('📞 '+o.customerPhone):(mr?'फोन नंबर नाही — WhatsApp मध्ये नाव निवडा':'No phone saved — pick the contact in WhatsApp');
+  w.innerHTML='<div style="background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 22px;width:100%;max-width:480px;font-family:inherit;">'
+   +'<div style="font-size:17px;font-weight:800;color:#1c1c1c;">'+(mr?'✅ डिलिव्हरी झाली — बिल पाठवा':'✅ Delivered — send the bill')+'</div>'
+   +'<div style="font-size:13px;color:#777;margin:3px 0 14px;">'+o.customerName+' · ₹'+(o.total||0).toLocaleString('en-IN')+'<br>'+ph+'</div>'
+   +'<button id="vos-send-wa" onclick="vosSendBillWA(\''+id+'\')" style="width:100%;background:#25D366;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:9px;">💬 '+(mr?'WhatsApp वर बिल पाठवा':'Send bill on WhatsApp')+'</button>'
+   +'<button id="vos-send-pdf" onclick="vosSendBillPDF(\''+id+'\')" style="width:100%;background:#fff;color:#1A527A;border:2px solid #1A527A;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:9px;">📄 '+(mr?'PDF बिल WhatsApp ला शेअर करा':'Share PDF bill to WhatsApp')+'</button>'
+   +'<button onclick="vosCloseSend()" style="width:100%;background:none;border:none;color:#888;padding:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;">'+(mr?'नंतर':'Later')+'</button>'
+   +'</div>';
+  w.addEventListener('click',function(e){ if(e.target===w) vosCloseSend(); });
+  document.body.appendChild(w);
+}
+(function(){
+  var _sdp=saveDeliveryPayment;
+  saveDeliveryPayment=function(){
+    var id=document.getElementById('dp-order-id').value;
+    var r=_sdp.apply(this,arguments);
+    if(STATE.role==='delivery' && !document.getElementById('modal-delivery-payment').classList.contains('open')) setTimeout(function(){ vosSendBill(id); },250);
+    return r;
+  };
+  var _gi=generateInvoice;
+  generateInvoice=function(id){ if(STATE.role==='delivery') return vosSendBill(id); return _gi.apply(this,arguments); };
 })();
 </script>
 </body>
