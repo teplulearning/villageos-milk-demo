@@ -3575,7 +3575,7 @@ const MR_DELIVERY = {
   'No past orders found.':'जुन्या ऑर्डर सापडल्या नाहीत.',
   'orders':'ऑर्डर', 'customers':'ग्राहक', 'days':'दिवस',
   // screen titles
-  'My Deliveries':'माझ्या डिलिव्हरी',
+  'My Deliveries':'माझी डिलिव्हरी',
   'Confirmed orders shown expanded · tap Delivered when done':'ऑर्डर उघड्या दाखवल्या आहेत · माल दिल्यावर “डिलिव्हरी झाली” दाबा',
   'Payment Dues':'पैसे बाकी',
   // status pills
@@ -15616,7 +15616,7 @@ try{ document.addEventListener('visibilitychange', function(){ if(document.hidde
   var css=document.createElement('style'); css.textContent='#orc-banner,#online-indicator,.sync-badge.sync-pending{display:none!important}'; document.head.appendChild(css);
   try{ Object.assign(MR_DELIVERY,{'Cow Milk':'गाईचे दूध','Buffalo Milk':'म्हशीचे दूध','Daily quantity':'रोजचे दूध','L':'लि.'}); }catch(e){}
   function paintBrand(){ var l=document.querySelector('.logo'); if(l&&l.textContent.indexOf('VillageOS')<0){ l.textContent='VillageOS'; l.style.fontSize='20px'; }
-    var b=document.getElementById('build-stamp'); if(b) b.textContent='Milk demo v6'; }
+    var b=document.getElementById('build-stamp'); if(b) b.textContent='Milk demo v7'; }
   function mrMilk(){ try{ if(STATE.role!=='delivery'||!delLangIsMR()) return;
       var MAP={'Cow Milk':'गाईचे दूध','Buffalo Milk':'म्हशीचे दूध'};
       document.querySelectorAll('#screen-orders *, #screen-home *, #screen-dues *, .modal-overlay.open *').forEach(function(el){
