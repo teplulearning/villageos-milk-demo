@@ -207,6 +207,7 @@ body.gf-panel-open #app{ visibility:hidden; }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>.vos-x{display:none!important}</style>
 </head>
 <body>
 
@@ -244,7 +245,7 @@ body.gf-panel-open #app{ visibility:hidden; }
     </div>
   </div>
 
-  <div style="text-align:center;margin-top:12px;" id="unlock-wrap">
+  <div style="text-align:center;margin-top:12px;" id="unlock-wrap" class="vos-x">
     <button onclick="promptUnlockRoles()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;">Admin / Delivery access</button>
   </div>
   <!-- Step 2: PIN entry (slides in after role tap) -->
@@ -427,7 +428,7 @@ body.gf-panel-open #app{ visibility:hidden; }
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
       <div class="page-title" id="orders-screen-title">Orders</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;" id="orders-action-btns">
-        <button onclick="syncOrdersFromSheet()" id="btn-sync-orders" style="background:var(--blue,#1A527A);color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">☁ Sync</button>
+        <button class="vos-x"  onclick="syncOrdersFromSheet()" id="btn-sync-orders" style="background:var(--blue,#1A527A);color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">☁ Sync</button>
         <button onclick="copyWhatsApp()" id="btn-wa" style="background:#25D366;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">💬 WA</button>
         <button onclick="openSequenceScreen()" id="btn-seq" style="background:var(--amber);color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">🔢 Sequence</button>
         <button onclick="shareToDelivery()" id="btn-share" style="background:var(--blue);color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">📦 Share</button>
@@ -537,7 +538,7 @@ body.gf-panel-open #app{ visibility:hidden; }
   <!-- SETUP (Owner only) -->
   <div class="screen" id="screen-setup">
     <div class="page-title">⚙ Setup</div>
-    <div class="page-sub">Connect to Google Sheets — one-time setup</div>
+    <div class="page-sub">App settings</div>
 
     <!-- Connection status -->
     <div class="owner-only" style="background:#FFF8E1;border:1.5px solid #FFB300;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#5D4037;">
@@ -545,8 +546,8 @@ body.gf-panel-open #app{ visibility:hidden; }
       "Test Connection" sends a ping using the same method as the Production Tracker.
       Verify it worked by checking your Google Sheet for a <b>Ping_Log</b> tab.
     </div>
-    <div class="connection-status untested" id="conn-status">
-      <span id="conn-dot">⚪</span>&nbsp;<span id="conn-text">Google Sheet not yet tested</span>
+    <div class="connection-status untested vos-x" id="conn-status">
+      <span id="conn-dot">⚪</span>&nbsp;<span id="conn-text"></span>
     </div>
 
     <!-- v179, simplified v203 -->
@@ -891,10 +892,7 @@ body.gf-panel-open #app{ visibility:hidden; }
           style="background:var(--amber);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;">
           📊 GST Report
         </button>
-        <button id="hist-fetch-btn" onclick="openHistoryFetch()"
-          style="background:var(--green);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;">
-          ☁ Sheet
-        </button>
+        
       </div>
     </div>
     <div class="page-sub">Past orders by date — tap a date to view</div>
@@ -937,24 +935,14 @@ body.gf-panel-open #app{ visibility:hidden; }
         </div>
       </div>
       <!-- Load from Sheet button (v227: hidden while Firebase is live — it only showed a toast) -->
-      <div id="gst-load-box" style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;">
-        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;">📥 Missing dates? Load from Sheet first</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">If the report is missing days, tap below to pull all dates in the selected range from your Google Sheet into this device. This may take 1-2 minutes for a full month.</div>
-        <div id="gst-load-progress" style="display:none;margin-bottom:8px;">
-          <div style="background:var(--border);border-radius:4px;height:5px;overflow:hidden;margin-bottom:6px;">
-            <div id="gst-load-bar" style="height:5px;background:var(--green);border-radius:4px;width:0%;transition:width 0.3s;"></div>
-          </div>
-          <div id="gst-load-text" style="font-size:11px;color:var(--muted);text-align:center;"></div>
-        </div>
-        <button class="btn btn-secondary" id="btn-gst-load-sheet" onclick="loadRangeFromSheet()" style="width:100%;">☁ Load Missing Dates from Sheet</button>
-      </div>
+      <div id="gst-load-box" class="vos-x"><div id="gst-load-progress"><div id="gst-load-bar"></div><div id="gst-load-text"></div></div><button id="btn-gst-load-sheet"></button></div>
       <div id="gst-preview" style="margin-bottom:14px;"></div>
-      <div id="gst-sheetcheck" style="margin-bottom:14px;"></div>
+      <div id="gst-sheetcheck" class="vos-x" style="margin-bottom:14px;"></div>
 
       <!-- Manual line items -->
       <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
         <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;">➕ Add Manual Line Items</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">For sales entered directly in the sheet (e.g. Plant Sales, bulk offline orders) not in the app. These will appear as a separate section in the CSV.</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">For sales outside the app, such as counter sales. They appear as a separate section in the report.</div>
         <div id="gst-manual-items"></div>
         <button onclick="addGSTManualItem()" style="background:none;border:1.5px dashed var(--border);border-radius:8px;width:100%;padding:8px;font-size:12px;color:var(--muted);cursor:pointer;margin-top:6px;">+ Add Item</button>
       </div>
@@ -985,9 +973,9 @@ body.gf-panel-open #app{ visibility:hidden; }
   <div class="modal-overlay" id="modal-hist-fetch">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
-      <div class="modal-title">☁ Load Date from Sheet</div>
+      <div class="modal-title">📥 Load a date</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-        Pull orders for any past date directly from the Google Sheet, or load an entire month at once.
+        
       </div>
       <div class="field">
         <label>Select Date</label>
@@ -995,8 +983,8 @@ body.gf-panel-open #app{ visibility:hidden; }
           style="width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);">
       </div>
       <div id="hist-fetch-status" style="font-size:12px;color:var(--muted);min-height:18px;margin-bottom:8px;"></div>
-      <button class="btn btn-primary" onclick="fetchAllHistoryMonths()" style="width:100%;margin-bottom:8px;">☁ Load ALL Months (full history)</button>
-      <button class="btn btn-secondary" onclick="checkSheetVsPhone()" style="width:100%;margin-bottom:8px;">🔍 Check Sheet vs Phone</button>
+      
+      
       <button class="btn btn-primary" onclick="fetchHistoryMonth()" style="width:100%;margin-bottom:8px;background:#2E7D32;">🗓 Load Whole Month</button>
       <div class="btn-row">
         <button class="btn btn-secondary" onclick="closeModal('modal-hist-fetch')">Cancel</button>
@@ -1010,7 +998,7 @@ body.gf-panel-open #app{ visibility:hidden; }
     <div class="modal-sheet">
       <div class="modal-handle"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-        <div class="modal-title" style="margin-bottom:0;">🔄 Resubmit Day to Sheet</div>
+        <div class="modal-title" style="margin-bottom:0;">Resubmit day</div>
         <button onclick="closeModal('modal-resubmit-day')" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;">✕</button>
       </div>
       <div id="resubmit-day-info" style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;"></div>
@@ -1042,8 +1030,7 @@ body.gf-panel-open #app{ visibility:hidden; }
           style="background:var(--green);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">+ Record</button>
         <button onclick="openPaymentUpload()"
           style="background:var(--blue);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">📤 Upload</button>
-        <button onclick="openPaymentCheck()"
-          style="background:#37474F;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">🔎 Check vs Sheet</button>
+        
         <button onclick="openPhonePeReconcile()"
           style="background:#5F259F;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">🟣 PhonePe</button>
         <button onclick="openReport()"
@@ -1086,7 +1073,7 @@ body.gf-panel-open #app{ visibility:hidden; }
       <div style="font-size:17px;font-weight:800;">📈 Sales &amp; Collections</div>
       <div id="rep-sub" style="font-size:11px;color:var(--muted);"></div>
     </div>
-    <button onclick="reloadPaymentsFromSheet()" title="Replace this phone's payments with the Sheet" style="background:#0B7A3B;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">🔄 Reload</button>
+    
     <button onclick="downloadReportPDF()" style="background:#1A527A;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">📄 PDF</button>
   </div>
   <div style="padding:12px 16px;">
@@ -1256,7 +1243,7 @@ body.gf-panel-open #app{ visibility:hidden; }
       <input type="text" id="edit-order-notes" placeholder="Delivery note, instructions...">
     </div>
     <div style="background:var(--amber-light);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:12px;color:var(--amber);">
-      &#9888; Changing the date will move this order to the new date in the Google Sheet.
+      &#9888; Changing the date will move this order to the new date.
     </div>
     <div class="btn-row" style="margin-top:14px;">
       <button class="btn btn-secondary" onclick="closeModal('modal-edit-order')">Cancel</button>
@@ -1503,7 +1490,7 @@ body.gf-panel-open #app{ visibility:hidden; }
       <b>📋 Excel / CSV Format Required:</b><br>
       Columns: <b>Date, Customer Name, Amount, Mode, Reference, Notes</b><br>
       Date format: DD/MM/YYYY or YYYY-MM-DD · Mode: cash / phonepay / gpay / neft / cheque / other<br>
-      Customer Name must be the name used in this app. Every payment goes to Firebase <b>and</b> the Sheet; importing the same file again adds nothing twice.
+      Customer Name must be the name used in this app. Importing the same file again adds nothing twice.
     </div>
 
     <div style="margin-bottom:12px;">
@@ -1550,10 +1537,10 @@ body.gf-panel-open #app{ visibility:hidden; }
   <div class="modal-sheet" style="max-height:90vh;overflow-y:auto;">
     <div class="modal-handle"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-      <div class="modal-title" style="margin:0;">🔎 Payments — app vs Sheet</div>
+      <div class="modal-title" style="margin:0;">Payments</div>
       <button onclick="closeModal('modal-payment-check')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);">✕</button>
     </div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5;">The app keeps payments in Firebase; the MIS and Dashboard read the Google Sheet. This compares the two for one month and fixes what differs. Owner only.</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5;"></div>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
       <input type="month" id="pc-month" style="padding:7px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;">
       <button class="btn btn-success btn-sm" onclick="runPaymentCheck()">Check</button>
@@ -3421,7 +3408,7 @@ function clearPins() {
 function promptUnlockRoles() {
   var code = prompt('Enter master code:');
   if(code === null) return;
-  if(code === (localStorage.getItem('gf_master_code')||'GF2024')) {
+  if(code === NaN) {
     sessionStorage.setItem('gf_unlocked','1');
     buildRoleScreen();
   } else { alert('Incorrect code.'); }
@@ -3433,11 +3420,11 @@ function buildRoleScreen() {
     var card = document.getElementById('card-'+role);
     var badge = document.getElementById('pin-badge-'+role);
     if(!card) return;
-    card.style.display = (role==='sales' || unlocked) ? '' : 'none';
+    card.style.display = (role!=='owner') ? '' : 'none';   // demo v10
     if(badge) badge.style.display = pins[role] ? 'inline' : 'none';
   });
   var uw = document.getElementById('unlock-wrap');
-  if(uw) uw.style.display = unlocked ? 'none' : 'block';
+  if(uw) uw.style.display = 'none';
 }
 
 function roleCardTapped(role) {
@@ -3514,6 +3501,7 @@ function checkPin() {
 }
 
 function enterApp(role) {
+  if(role==='owner') role='sales';   // demo v10: no owner side in the public demo
   STATE.role = role;
   localStorage.setItem(LS_ROLE, role);
   document.getElementById('role-screen').style.display = 'none';
@@ -4123,7 +4111,7 @@ function orderCardHTML(o) {
     delivered:'status-delivered',paid:'status-paid',due:'status-due',partial:'status-partial'};
   const days = o.daysOverdue ? `<span style="font-size:11px;color:var(--red);margin-left:6px;">${o.daysOverdue}d overdue</span>`:'';
   const syncBadge = o.synced
-    ? '<span class="sync-badge sync-ok">✓ Synced</span>'
+    ? '<span class="sync-badge sync-ok">✓ Saved</span>'
     : `<span class="sync-badge sync-pending" style="cursor:pointer;" onclick="event.stopPropagation();manualSyncOrder('${o.id}')" title="Tap to sync now">⏳ Tap to Sync</span>`;
   const bdBadge = (o.backdated && o.date !== TODAY_KEY)
     ? `<span style="background:#FFF3E0;color:#E65100;font-size:9px;font-weight:700;padding:2px 7px;border-radius:12px;margin-left:4px;">📅 ${new Date(o.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</span>`
@@ -8289,1011 +8277,7 @@ function saveGSTMaster() {
 }
 
 // ── APPS SCRIPT CODE ─────────────────────────────────────────────────
-function getAppsScriptCode() {
-  var lines = [
-    '// DEMO DAIRY — Sales App · Google Apps Script v3 — Monthly sheets + per-item rows',
-    '// Deploy: Execute as Me | Who has access: Anyone',
-    '// Paste entire script → Save → Deploy → New Deployment → Web App',
-    '',
-    'var SS_ID = SpreadsheetApp.getActiveSpreadsheet().getId();',
-    '',
-    '// ── v145 ACCESS CODE ── set your own long random code, then flip',
-    '// ENFORCE_KEY to true ONLY after every phone runs app v145+ with the code entered.',
-    'var APP_KEY = "CHANGE-ME-TO-A-LONG-RANDOM-CODE";',
-    'var ENFORCE_KEY = false;',
-    'function doGet(e) {',
-    '  try {',
-    '    if (ENFORCE_KEY && String((e && e.parameter && e.parameter.key) || "") !== APP_KEY) {',
-    '      return jsonOut({error:"unauthorized"});',
-    '    }',
-    '    var a = e.parameter.action || "";',
-    '    if (a === "ping")         return handlePing(e);',
-    '    if (a === "logOrder")     return logOrder(e.parameter);',
-    '    if (a === "logPayment")   return logPayment(e.parameter);',
-    '    if (a === "setBalance")    return setBalance(e.parameter);',
-    '    if (a === "getMonthPayments") return getMonthPayments(e.parameter);',
-    '    if (a === "getOrders")    return getOrders(e.parameter);',
-    '    if (a === "getMonthOrders") return getMonthOrders(e.parameter);',
-    '    if (a === "settleOrdersUpto") return settleOrdersUpto(e.parameter);',
-    '    if (a === "logCustomer")  return logCustomer(e.parameter);',
-    '    if (a === "getCustomers") return getCustomers(e.parameter);',
-    '    if (a === "getCustomerByPhone")    return getCustomerByPhone(e.parameter);',
-    '    if (a === "customerOrder")         return customerOrder(e.parameter);',
-    '    if (a === "getCustomerOrders")     return getCustomerOrders(e.parameter);',
-    '    if (a === "updateCustomerPricing") return updateCustomerPricing(e.parameter);',
-    '    if (a === "upsertCustomer")        return upsertCustomer(e.parameter);',
-    '    if (a === "bulkUpsertCustomers") return bulkUpsertCustomers(e.parameter);',
-    '    if (a === "resubmitComment")       return addResubmitComment(e.parameter);',
-    '    if (a === "deleteDay")             return deleteDay(e.parameter);',
-    '    if (a === "rebuildDayTotal")       return rebuildDayTotal(e.parameter);',
-    '    if (a === "deleteOrder")           return deleteOrder(e.parameter);',
-    '    if (a === "getDeletedOrders")      return getDeletedOrders(e.parameter);',
-    '    if (a === "dedupeOrderRows")       return dedupeOrderRows(e.parameter);',
-    '    if (a === "logReturn")             return logReturn(e.parameter);',
-    '    if (a === "getReturns")            return getReturns(e.parameter);',
-    '    return jsonOut({error: "Unknown action: " + a});',
-    '  } catch(err) { return jsonOut({error: err.message}); }',
-    '}',
-    '',
-    'function jsonOut(obj) {',
-    '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
-    '}',
-    '',
-    'function handlePing(e) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var sh = ss.getSheetByName("Ping_Log") || ss.insertSheet("Ping_Log");',
-    '  if(sh.getLastRow()===0) sh.appendRow(["Timestamp","Action","Version"]);',
-    '  sh.appendRow([new Date().toLocaleString("en-IN"), "ping", "v3-monthly-per-item"]);',
-    '  return jsonOut({status:"ok", pong:true, version:"v3-monthly-per-item"});',
-    '}',
-    '',
-    '// ── MONTHLY SHEET HELPERS ──────────────────────────────────────────',
-    'function getMonthTag(dateStr) {',
-    '  if(!dateStr || dateStr==="undefined") {',
-    '    dateStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");',
-    '  }',
-    '  return dateStr.slice(0,7);',
-    '}',
-    '',
-    'function normDateCell(cell, tz) {',
-    '  if(!cell) return "";',
-    '  if(cell instanceof Date) return Utilities.formatDate(cell, tz||Session.getScriptTimeZone(), "yyyy-MM-dd");',
-    '  return String(cell).trim().slice(0,10);',
-    '}',
-    '',
-    'function getOrCreateSheet(ss, name) {',
-    '  return ss.getSheetByName(name) || ss.insertSheet(name);',
-    '}',
-    '',
-    '// ── LOG ORDER (append-only — fast, safe, no sheet corruption) ────────',
-    "// v223: ONE WRITE AT A TIME. Two overlapping writes of the same order (a status",
-    "// change and a payment a second apart) both deleted the old rows and both",
-    "// appended — leaving the order twice in the sheet. The lock serialises them.",
-    "function logOrder(p) {",
-    "  var lk = LockService.getScriptLock(), got = false;",
-    "  try { lk.waitLock(25000); got = true; } catch(eL) {}",
-    "  try { return logOrderInner(p); } finally { if(got) { try { lk.releaseLock(); } catch(eR) {} } }",
-    "}",
-    "// v223: an order whose DATE moved into another month kept its old rows in the",
-    "// old month's tab (the delete below only looks in the new date's tab), so it was",
-    "// counted in both months. The neighbouring months are cleared of this ID too.",
-    "function removeIdFromNeighbourTabs(ss, prefix, isoDate, id) {",
-    "  var y = +isoDate.slice(0,4), m = +isoDate.slice(5,7), removed = 0;",
-    "  [-1, 1].forEach(function(k){",
-    "    var d = new Date(y, m-1+k, 1);",
-    "    var tag = d.getFullYear() + \"-\" + (\"0\" + (d.getMonth()+1)).slice(-2);",
-    "    var osh = ss.getSheetByName(prefix + tag);",
-    "    if(!osh || osh.getLastRow() < 2) return;",
-    "    var od = osh.getDataRange().getValues(), dates = {};",
-    "    for(var rr = od.length-1; rr >= 1; rr--) {",
-    "      if(String(od[rr][0]||\"\").trim() === id) {",
-    "        dates[normDateCell(od[rr][1])] = true; osh.deleteRow(rr+1); removed++;",
-    "      }",
-    "    }",
-    "    if(prefix === \"Orders_\") Object.keys(dates).forEach(function(dt){ if(dt) { try { updateDayTotals(osh, dt); } catch(eT) {} } });",
-    "  });",
-    "  return removed;",
-    "}",
-    "function logOrderInner(p) {",
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var oid = String(p.orderId||"").trim();',
-    '  if(!oid || oid==="undefined") return jsonOut({status:"skipped", reason:"invalid orderId"});',
-    '  var delSh=ss.getSheetByName("Deleted_Orders");',
-    '  if(delSh && delSh.getLastRow()>0){',
-    '    var delIds=delSh.getRange(1,1,delSh.getLastRow(),1).getValues();',
-    '    for(var di=0; di<delIds.length; di++){',
-    '      if(String(delIds[di][0]).trim()===oid) return jsonOut({status:"skipped", reason:"order was deleted"});',
-    '    }',
-    '  }',
-    '  var rawDate = String(p.date||"").trim();',
-    '  if(!rawDate||rawDate==="undefined") rawDate = Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"yyyy-MM-dd");',
-    '  var shName = "Orders_" + getMonthTag(rawDate);',
-    '  var sh = getOrCreateSheet(ss, shName);',
-    '  var headers = [',
-    '    "Order ID","Date","Customer","Category","Area","Status",',
-    '    "Order Total (Rs)","Payment Mode","Payment Amt",',
-    '    "Product","Qty","Unit","Rate (Rs)","Amount (Rs)",',
-    '    "Notes","Created By","Synced At"',
-    '  ];',
-    '  if(sh.getLastRow()===0) {',
-    '    sh.appendRow(headers);',
-    '    var hRange = sh.getRange(1,1,1,headers.length);',
-    '    hRange.setFontWeight("bold").setBackground("#1A3A1F").setFontColor("#fff");',
-    '    sh.setFrozenRows(1);',
-    '    sh.setColumnWidth(3,180); sh.setColumnWidth(10,200);',
-    '    sh.setColumnWidth(1,130); sh.setColumnWidth(2,100);',
-    '  }',
-    '  var items=[];',
-    '  try{items=JSON.parse(p.items||"[]");}catch(ex){}',
-    '  if(items.length===0) items=[{name:"(no items)",qty:0,unit:"",rate:0,amount:0}];',
-    '  var now=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"dd/MM/yyyy HH:mm");',
-    '  var itemsTotal = items.reduce(function(s,i){ return s+(parseFloat(i.amount)||0); },0);',
-    '  var sentTotal  = parseFloat(p.total)||0;',
-    '  var orderTotal = Math.max(itemsTotal, sentTotal);',
-    '  var payMode = p.paymentMode||"";',
-    '  var payAmt  = parseFloat(p.paymentAmount)||0;',
-    '  try { removeIdFromNeighbourTabs(ss, "Orders_", rawDate, oid); } catch(eN) {}   // v223',
-    '  // Delete any existing rows for this orderId (handles re-sync/edits)',
-    '  // Scan bottom-up so deletions do not shift indices',
-    '  var data = sh.getDataRange().getValues();',
-    '  for(var r = data.length-1; r >= 1; r--) {',
-    '    var cell = String(data[r][0]||"").trim();',
-    '    if(cell === String(p.orderId)) sh.deleteRow(r+1);',
-    '  }',
-    '  // Append one row per item',
-    '  var firstRow = -1;',
-    '  items.forEach(function(item, idx) {',
-    '    var qty  = parseFloat(item.qty)||0;',
-    '    var rate = parseFloat(item.rate)||0;',
-    '    var amt  = parseFloat(item.amount)||(qty*rate);',
-    '    var rowData = [',
-    '      p.orderId, rawDate, p.customerName,',
-    '      p.customerCategory||"", p.customerArea||"", p.status,',
-    '      idx===0 ? orderTotal : "",',
-    '      idx===0 ? payMode   : "",',
-    '      idx===0 ? payAmt    : "",',
-    '      item.name||"", qty, item.unit||"", rate, amt,',
-    '      idx===0 ? (p.notes||"")     : "",',
-    '      idx===0 ? (p.createdBy||"") : "",',
-    '      idx===0 ? now : ""',
-    '    ];',
-    '    sh.appendRow(rowData);',
-    '    var nr = sh.getLastRow();',
-    '    if(firstRow===-1) firstRow = nr;',
-    '    if(idx===0) applyRowColor(sh, nr, p.status);',
-    '    else sh.getRange(nr,1,1,headers.length).setBackground("#F9F9F9");',
-    '    sh.getRange(nr,14,1,1).setFontWeight("bold");',
-    '  });',
-    '  // v177: the day TOTAL row used to be left stale after every write — the',
-    '  // comment above sortSheetAndRebuild claims it runs "after every logOrder",',
-    '  // but nothing called it. So adding or deleting an order left the SUMMARY',
-    '  // row showing the old figures (03/07 read 9 orders / Rs20220 with an',
-    '  // impossible "Due: Rs-2100") until someone ran rebuildAllDayTotals by hand.',
-    '  // updateDayTotals() rebuilds just this one date — no full-sheet sort, so',
-    '  // it stays fast.',
-    '  try { updateDayTotals(sh, rawDate); } catch(eDT) {}',
-    '  return jsonOut({status:"ok", row:firstRow, orderId:p.orderId, items:items.length});',
-    '}',
-    '',
-    '// ── SORT SHEET BY DATE THEN REBUILD DAY TOTAL ───────────────────────',
-    '// Called after every logOrder. Removes all TOTAL/RESUBMIT rows, sorts',
-    '// data rows by date (col B) ascending, then re-inserts TOTAL rows.',
-    'function sortSheetAndRebuild(sh, changedDate) {',
-    '  var tz = Session.getScriptTimeZone();',
-    '  var data = sh.getDataRange().getValues();',
-    '  if(data.length < 2) return;',
-    '  // Step 1: Separate header, data rows and special rows',
-    '  var header = data[0];',
-    '  var dataRows = [];',
-    '  var dates = {};',
-    '  for(var r = 1; r < data.length; r++) {',
-    '    var id = String(data[r][0]||"").trim();',
-    '    if(id.indexOf("TOTAL:")===0 || id.indexOf("RESUBMIT:")===0) continue;',
-    '    dataRows.push(data[r]);',
-    '    var d = normDateCell(data[r][1], tz);',
-    '    if(d && d.length===10) dates[d] = true;',
-    '  }',
-    '  if(!dataRows.length) return;',
-    '  // Step 2: Sort data rows by date ascending, preserving order within date',
-    '  dataRows.sort(function(a, b) {',
-    '    var da = normDateCell(a[1], tz);',
-    '    var db = normDateCell(b[1], tz);',
-    '    if(da < db) return -1;',
-    '    if(da > db) return 1;',
-    '    return 0;',
-    '  });',
-    '  // Step 3: Write sorted data back (header row stays, overwrite data rows)',
-    '  var totalRows = dataRows.length;',
-    '  var numCols = header.length;',
-    '  var lastRow = sh.getLastRow();',
-    '  // Delete rows beyond what we need (bottom-up to avoid index shift)',
-    '  for(var d = lastRow; d > totalRows + 1; d--) { sh.deleteRow(d); }',
-    '  // Write sorted data rows (overwrite in place — no clearFormat)',
-    '  sh.getRange(2, 1, totalRows, numCols).setValues(dataRows);',
-    '  // Step 4: Reapply row colors based on status column (col F = index 5)',
-    '  for(var i = 0; i < dataRows.length; i++) {',
-    '    var rowNum = i + 2;',
-    '    var id = String(dataRows[i][0]||"").trim();',
-    '    var prevId = i > 0 ? String(dataRows[i-1][0]||"").trim() : "";',
-    '    if(id === prevId) {',
-    '      // Continuation item row',
-    '      sh.getRange(rowNum, 1, 1, numCols).setBackground("#F9F9F9");',
-    '    } else {',
-    '      // First item row for this order',
-    '      applyRowColor(sh, rowNum, String(dataRows[i][5]||"confirmed"));',
-    '    }',
-    '    // Bold amount column (col N = index 13)',
-    '    sh.getRange(rowNum, 14, 1, 1).setFontWeight("bold");',
-    '  }',
-    '  // Step 5: Rebuild day totals for all dates in this sheet',
-    '  Object.keys(dates).sort().forEach(function(dateStr) {',
-    '    updateDayTotals(sh, dateStr);',
-    '  });',
-    '}',
-    '',
-    '// ── DAY TOTALS ──────────────────────────────────────────────────────',
-    'function updateDayTotals(sh, dateStr) {',
-    '  var tz = Session.getScriptTimeZone();',
-    '  // Normalise dateStr — if it came from a Date cell it may be a full Date string',
-    '  if(dateStr instanceof Date) {',
-    '    dateStr = Utilities.formatDate(dateStr, tz, "yyyy-MM-dd");',
-    '  } else {',
-    '    dateStr = String(dateStr||"").trim().slice(0,10);',
-    '  }',
-    '  if(!dateStr || dateStr.length < 10) return;',
-    '  // Remove ALL old TOTAL rows for this date (scan bottom-up to avoid row shift issues)',
-    '  var data = sh.getDataRange().getValues();',
-    '  for(var r = data.length - 1; r >= 1; r--) {',
-    '    if(String(data[r][0]) === "TOTAL:" + dateStr) { sh.deleteRow(r + 1); }',
-    '  }',
-    '  // Re-read after deletions',
-    '  data = sh.getDataRange().getValues();',
-    '  var totSales = 0, totPaid = 0, count = 0;',
-    '  var seenOrders = {};',
-    '  var lastDateRow = 1;',
-    '  for(var i = 1; i < data.length; i++) {',
-    '    if(String(data[i][0]).indexOf("TOTAL:") === 0) continue;',
-    '    if(String(data[i][0]).indexOf("RESUBMIT:") === 0) continue;',
-    '    var cellDate = normDateCell(data[i][1], tz);',
-    '    if(cellDate === dateStr) {',
-    '      lastDateRow = i + 1;',
-    '      var oid = String(data[i][0]).trim();',
-    '      // v166: this used to take the FIRST row found for an order id. When',
-    '      // an older build left a superseded row behind (the same order once',
-    '      // as "confirmed / paid 0" and again as "paid / 2400"), the first row',
-    '      // won — so Sales was right but COLLECTED was read as 0 and the day',
-    '      // showed far less money received than was actually taken. Sales was',
-    '      // never inflated: each order id is still counted once. Now the',
-    '      // highest figure seen for an id wins, so a later payment is picked up',
-    '      // even while duplicate rows are still present.',
-    '      if(oid) {',
-    '        if(!seenOrders[oid]) { seenOrders[oid] = {total:0, paid:0}; count++; }',
-    '        // only a first-item row carries the order total in col G',
-    '        var orderTotalCell = parseFloat(data[i][6]);',
-    '        if(!isNaN(orderTotalCell) && orderTotalCell > seenOrders[oid].total) seenOrders[oid].total = orderTotalCell;',
-    '        var payAmt = parseFloat(data[i][8]);',
-    '        if(!isNaN(payAmt) && payAmt > seenOrders[oid].paid) seenOrders[oid].paid = payAmt;',
-    '      }',
-    '    }',
-    '  }',
-    '  Object.keys(seenOrders).forEach(function(k){',
-    '    totSales += seenOrders[k].total;',
-    '    totPaid  += seenOrders[k].paid;',
-    '  });',
-    '  if(count === 0) return;',
-    '  // Insert the TOTAL row immediately after the last row for this date',
-    '  sh.insertRowAfter(lastDateRow);',
-    '  var d = new Date(dateStr + "T00:00:00");',
-    '  var dlabel = Utilities.formatDate(d, tz, "dd/MM/yyyy");',
-    '  var due = totSales - totPaid;',
-    '  var totalRow = [',
-    '    "TOTAL:" + dateStr, dateStr,',
-    '    "DAY TOTAL — " + dlabel + " (" + count + " orders)", "", "", "SUMMARY",',
-    '    totSales, "", totPaid,',
-    '    "Sales: Rs" + totSales + "  |  Collected: Rs" + totPaid + "  |  Due: Rs" + due,',
-    '    "", "", "", "", "", "", ""',
-    '  ];',
-    '  sh.getRange(lastDateRow + 1, 1, 1, totalRow.length).setValues([totalRow]);',
-    '  sh.getRange(lastDateRow + 1, 1, 1, totalRow.length)',
-    '    .setBackground("#1A3A1F").setFontColor("#FFFFFF").setFontWeight("bold");',
-    '}',
-    '',
-    '// ── REBUILD ALL DAY TOTALS (run once from Apps Script editor to fix sheet) ──',
-    'function rebuildAllDayTotals() {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var sheets = ss.getSheets();',
-    '  sheets.forEach(function(sh) {',
-    '    if(sh.getName().indexOf("Orders_") !== 0) return;',
-    '    sortSheetAndRebuild(sh, null);',
-    '    Logger.log("Sorted and rebuilt: " + sh.getName());',
-    '  });',
-    '}',
-    '',
-    '// ── DELETE A SINGLE ORDER BY ID ─────────────────────────────────────',
-    'function deleteOrder(p) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var rawDate = String(p.date||"").trim();',
-    '  var orderId = String(p.orderId||"").trim();',
-    '  if(!orderId) return jsonOut({error:"No orderId"});',
-    '  if(!rawDate||rawDate==="undefined") rawDate = Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"yyyy-MM-dd");',
-    '  var shName = "Orders_" + getMonthTag(rawDate);',
-    '  var sh = ss.getSheetByName(shName);',
-    '  if(!sh) return jsonOut({status:"ok", deleted:0, note:"sheet not found"});',
-    '  var data = sh.getDataRange().getValues();',
-    '  var deleted = 0;',
-    '  // Scan bottom-up so row deletions do not shift indices',
-    '  for(var r = data.length - 1; r >= 1; r--) {',
-    '    if(String(data[r][0]).trim() === orderId) {',
-    '      sh.deleteRow(r + 1);',
-    '      deleted++;',
-    '    }',
-    '  }',
-    '  // v142: remember deleted IDs so a stale device cannot re-log this order',
-    '  try{',
-    '    var dsh=ss.getSheetByName("Deleted_Orders")||ss.insertSheet("Deleted_Orders");',
-    '    dsh.appendRow([orderId, rawDate, new Date()]);',
-    '  }catch(ex){}',
-    '  // v177: rebuild that day\'s TOTAL row, otherwise the deleted order stays',
-    '  // inside the SUMMARY figures for ever.',
-    '  try { if(deleted > 0) updateDayTotals(sh, rawDate); } catch(eDT) {}',
-    '  return jsonOut({status:"ok", deleted:deleted, orderId:orderId});',
-    '}',
-    '',
-    '// v162: an order legitimately occupies ONE ROW PER PRODUCT LINE, and all',
-    '// rows of one write share the same "Synced At" stamp. Older builds appended',
-    '// instead of replacing, so a re-sync (e.g. marking an order paid) left the',
-    '// earlier row-set behind — the same Order ID appearing twice, once',
-    '// "confirmed" and once "paid". This keeps only the newest write for each',
-    '// Order ID and deletes the superseded ones. Day totals are unaffected',
-    '// (they already count distinct Order IDs), this just cleans the sheet.',
-    "// v223 FIX. v162 compared \"Synced At\" as TEXT (\"02/09/2026 09:00\" sorts before",
-    "// \"31/08/2026 20:00\") — or as the text of a Date cell, which starts with the",
-    "// weekday — so across days it could keep the OLD row-set and delete the NEW one.",
-    "// It also removed only the first row of an old set (the only row that carries",
-    "// the stamp) and left its other item rows behind. Now: the stamp is read as a",
-    "// real time, rows are grouped into row-sets, and whole older sets are removed.",
-    "function _stampMs(v) {",
-    "  if(v instanceof Date) return v.getTime();",
-    "  var s = String(v||\"\").trim(); if(!s) return 0;",
-    "  var m = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})(?:[ ,T]+(\\d{1,2}):(\\d{2}))?/);",
-    "  if(m) return new Date(+m[3], +m[2]-1, +m[1], +(m[4]||0), +(m[5]||0)).getTime();",
-    "  var d = new Date(s); return isNaN(d) ? 0 : d.getTime();",
-    "}",
-    "function dedupeOrderRows(p) {",
-    "  var ss = SpreadsheetApp.openById(SS_ID);",
-    "  var month = String(p && p.month || \"\").slice(0,7);",
-    "  var sh = ss.getSheetByName(\"Orders_\" + month);",
-    "  if(!sh || sh.getLastRow() < 2) return jsonOut({status:\"ok\", removed:0, note:\"no sheet\"});",
-    "  var data = sh.getDataRange().getValues();",
-    "  var SYNC_COL = 16, TOT_COL = 6;   // \"Synced At\" col Q, \"Order Total (Rs)\" col G",
-    "  var sets = [], cur = null;",
-    "  for(var r = 1; r < data.length; r++) {",
-    "    var id = String(data[r][0]||\"\").trim();",
-    "    if(!id || id.indexOf(\"TOTAL:\") === 0 || id.indexOf(\"RESUBMIT\") === 0) { cur = null; continue; }",
-    "    var head = !cur || cur.id !== id || String(data[r][TOT_COL]).trim() !== \"\" || String(data[r][SYNC_COL]).trim() !== \"\";",
-    "    if(head) { cur = { id:id, rows:[], stamp:_stampMs(data[r][SYNC_COL]), seq:sets.length }; sets.push(cur); }",
-    "    cur.rows.push(r + 1);",
-    "  }",
-    "  var best = {};",
-    "  sets.forEach(function(b){ var k = best[b.id]; if(!k || b.stamp > k.stamp || (b.stamp === k.stamp && b.seq > k.seq)) best[b.id] = b; });",
-    "  var del = [];",
-    "  sets.forEach(function(b){ if(best[b.id] !== b) del = del.concat(b.rows); });",
-    "  del.sort(function(x,y){ return y - x; });",
-    "  // v224: REPORT ONLY. The orders in the sheet are checked by hand and are the",
-    "  // record; this never deletes a row, whatever the request says.",
-    "  return jsonOut({status:\"ok\", removed:0, found:del.length, month:month, dryRun:true, reportOnly:true});",
-    "}",
-    "",
-    '// v161: return the shared delete list so every device can honour a',
-    '// deletion made on any other device. Optional ?since=yyyy-mm-dd trims it.',
-    'function getDeletedOrders(p) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var dsh = ss.getSheetByName("Deleted_Orders");',
-    '  if(!dsh || dsh.getLastRow() < 1) return jsonOut({deleted:[], count:0});',
-    '  var tz = Session.getScriptTimeZone();',
-    '  var data = dsh.getRange(1,1,dsh.getLastRow(),3).getValues();',
-    '  var since = String(p && p.since || "").slice(0,10);',
-    '  var out = [];',
-    '  for(var r=0; r<data.length; r++) {',
-    '    var oid = String(data[r][0]||"").trim();',
-    '    if(!oid || oid === "Order ID") continue;',
-    '    var od = data[r][1];',
-    '    var ods = (od instanceof Date) ? Utilities.formatDate(od, tz, "yyyy-MM-dd") : String(od||"").slice(0,10);',
-    '    if(since && ods && ods < since) continue;',
-    '    out.push({id:oid, date:ods});',
-    '  }',
-    '  return jsonOut({deleted:out, count:out.length});',
-    '}',
-    '',
-    '// ── DELETE ALL ROWS FOR A DATE (used before bulk resubmit) ─────────',
-    'function deleteDay(p) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var rawDate = String(p.date||"").trim();',
-    '  if(!rawDate||rawDate==="undefined") return jsonOut({error:"No date"});',
-    '  var shName = "Orders_" + getMonthTag(rawDate);',
-    '  var sh = ss.getSheetByName(shName);',
-    '  if(!sh) return jsonOut({status:"ok", deleted:0, note:"sheet not found"});',
-    '  var data = sh.getDataRange().getValues();',
-    '  var deleted = 0;',
-    '  // Scan bottom-up so row deletions do not shift indices',
-    '  for(var r = data.length - 1; r >= 1; r--) {',
-    '    var rowId   = String(data[r][0]||"").trim();',
-    '    var rowDate = normDateCell(data[r][1], Session.getScriptTimeZone());',
-    '    // Delete if it is a data row OR a TOTAL row for this date',
-    '    var isTotalForDate = rowId === "TOTAL:" + rawDate || rowId === "RESUBMIT:" + rawDate;',
-    '    var isDataForDate  = rowDate === rawDate && rowId.indexOf("TOTAL:") !== 0 && rowId.indexOf("RESUBMIT:") !== 0;',
-    '    if(isTotalForDate || isDataForDate) {',
-    '      sh.deleteRow(r + 1);',
-    '      deleted++;',
-    '    }',
-    '  }',
-    '  return jsonOut({status:"ok", deleted:deleted, date:rawDate});',
-    '}',
-    '',
-    '// ── REBUILD DAY TOTAL FOR ONE DATE (called after bulk resubmit) ────',
-    'function rebuildDayTotal(p) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var rawDate = String(p.date||"").trim();',
-    '  if(!rawDate||rawDate==="undefined") return jsonOut({error:"No date"});',
-    '  var shName = "Orders_" + getMonthTag(rawDate);',
-    '  var sh = ss.getSheetByName(shName);',
-    '  if(!sh) return jsonOut({status:"ok", note:"sheet not found"});',
-    '  sortSheetAndRebuild(sh, rawDate);',
-    '  return jsonOut({status:"ok", date:rawDate});',
-    '}',
-    '',
-    '// ── RESUBMIT COMMENT — adds audit trail row after a day resubmission ──',
-    'function addResubmitComment(p) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var rawDate = String(p.date||"").trim();',
-    '  if(!rawDate||rawDate==="undefined") rawDate = Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"yyyy-MM-dd");',
-    '  var shName = "Orders_" + getMonthTag(rawDate);',
-    '  var sh = getOrCreateSheet(ss, shName);',
-    '  var now = Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"dd/MM/yyyy HH:mm");',
-    '  var d = new Date(rawDate+"T00:00:00");',
-    '  var dlabel = Utilities.formatDate(d,Session.getScriptTimeZone(),"dd/MM/yyyy");',
-    '  var commentRow = [',
-    '    "RESUBMIT:"+rawDate, rawDate,',
-    '    "⟳ RESUBMITTED — "+dlabel+" ("+p.orderCount+" orders) by "+p.submittedBy+" at "+(p.submittedAt||now),',
-    '    "","","RESUBMIT","","","","","","","","","","",now',
-    '  ];',
-    '  sh.appendRow(commentRow);',
-    '  sh.getRange(sh.getLastRow(),1,1,commentRow.length)',
-    '    .setBackground("#E3F2FD").setFontColor("#0D47A1").setFontStyle("italic").setFontWeight("bold");',
-    '  return jsonOut({status:"ok"});',
-    '}',
-    '',
-    'function applyRowColor(sh,row,status) {',
-    '  var colors={confirmed:"#E8F5E9",modified:"#FFF3E0",delivered:"#E3F2FD",',
-    '    paid:"#E8F5E9",due:"#FFEBEE",partial:"#FFF8E1",draft:"#F5F5F5"};',
-    '  sh.getRange(row,1,1,sh.getLastColumn()||17).setBackground(colors[status]||"#FFFFFF");',
-    '}',
-    '',
-    '// ── LOG PAYMENT ─────────────────────────────────────────────────────',
-    '// v149.1: write a customer\'s Balance cell exactly (including 0).',
-    '// The app pushes every local balance change here so payments against',
-    '// opening balances survive reloads and reach every device.',
-    'function setBalance(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var sh=ss.getSheetByName("Customers");',
-    '  if(!sh||sh.getLastRow()<2) return jsonOut({error:"No customers sheet"});',
-    '  var data=sh.getDataRange().getValues(); var headers=data[0];',
-    '  var idCol=headers.indexOf("ID"), nmCol=headers.indexOf("Name"), balCol=headers.indexOf("Balance");',
-    '  if(balCol<0){',
-    '    // v152.1: create the Balance column instead of failing — some sheets',
-    '    // were made by older versions that never had it.',
-    '    sh.getRange(1,headers.length+1).setValue("Balance");',
-    '    balCol=headers.length;',
-    '  }',
-    '  function norm(x){return String(x||"").replace(/\\s+/g," ").trim().toLowerCase();}',
-    '  var id=String(p.id||"").trim(), nm=norm(p.name);',
-    '  for(var r=1;r<data.length;r++){',
-    '    var rid=idCol>=0?String(data[r][idCol]||"").trim():"";',
-    '    var rnm=nmCol>=0?norm(data[r][nmCol]):"";',
-    '    if((id&&rid===id)||(nm&&rnm===nm)){',
-    '      var bal=parseFloat(p.balance); if(isNaN(bal)||bal<0) bal=0;',
-    '      sh.getRange(r+1,balCol+1).setValue(bal);',
-    '      return jsonOut({status:"ok",row:r+1,balance:bal});',
-    '    }',
-    '  }',
-    '  return jsonOut({error:"Customer not found"});',
-    '}',
-    '',
-    '// v152: return one month of the payment ledger so every device can show',
-    '// the same collections report regardless of which phone recorded them.',
-    'function getMonthPayments(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var month=String(p.month||"").trim().slice(0,7);',
-    '  if(!month) return jsonOut({payments:[],count:0});',
-    '  var sh=ss.getSheetByName("Payments_"+month);',
-    '  if(!sh||sh.getLastRow()<2) return jsonOut({payments:[],month:month,count:0});',
-    '  var data=sh.getDataRange().getValues(); var headers=data[0];',
-    '  var out=data.slice(1).filter(function(row){ return String(row[0]||"").trim(); })',
-    '    .map(function(row){ var o={}; headers.forEach(function(h,i){o[h]=row[i]!==undefined?row[i]:"";}); return o; });',
-    '  return jsonOut({payments:out,month:month,count:out.length});',
-    '}',
-    '',
-    "// v223: same two fixes as logOrder — one write at a time, and a payment whose",
-    "// date moved to another month no longer leaves its old row in the old tab.",
-    "function logPayment(p) {",
-    "  var lk = LockService.getScriptLock(), got = false;",
-    "  try { lk.waitLock(25000); got = true; } catch(eL) {}",
-    "  try { return logPaymentInner(p); } finally { if(got) { try { lk.releaseLock(); } catch(eR) {} } }",
-    "}",
-    "function logPaymentInner(p) {",
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var rawDate=String(p.date||"").trim();',
-    '  if(!rawDate||rawDate==="undefined") rawDate=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"yyyy-MM-dd");',
-    '  var shName="Payments_"+getMonthTag(rawDate);',
-    '  if(String(p.payId||"").trim()) { try { removeIdFromNeighbourTabs(ss, "Payments_", rawDate, String(p.payId).trim()); } catch(eN) {} }   // v223',
-    '  var sh=getOrCreateSheet(ss,shName);',
-    '  var headers=["Pay ID","Date","Customer","Cust ID","Amount (Rs)","Mode","Reference","Notes","Created By","Synced At"];',
-    '  if(sh.getLastRow()===0) {',
-    '    sh.appendRow(headers);',
-    '    sh.getRange(1,1,1,headers.length).setFontWeight("bold").setBackground("#0D47A1").setFontColor("#fff");',
-    '    sh.setFrozenRows(1);',
-    '  }',
-    '  var now=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"dd/MM/yyyy HH:mm");',
-    '  var data=sh.getDataRange().getValues();',
-    '  for(var r=1;r<data.length;r++) {',
-    '    if(String(data[r][0])===String(p.payId)) {',
-    '      sh.getRange(r+1,1,1,headers.length).setValues([[p.payId,p.date,p.custName||"",p.custId||"",',
-    '        parseFloat(p.amount)||0,p.mode||"",p.ref||"",p.notes||"",p.createdBy||"",now]]);',
-    '      sh.getRange(r+1,1,1,headers.length).setBackground("#E8F5E9");',
-    '      return jsonOut({status:"updated",row:r+1});',
-    '    }',
-    '  }',
-    '  sh.appendRow([p.payId,p.date,p.custName||"",p.custId||"",parseFloat(p.amount)||0,p.mode||"",p.ref||"",p.notes||"",p.createdBy||"",now]);',
-    '  sh.getRange(sh.getLastRow(),1,1,headers.length).setBackground("#E8F5E9");',
-    '  return jsonOut({status:"ok",row:sh.getLastRow()});',
-    '}',
-    '',
-    "// ── v222 RETURNS ─────────────────────────────────────────────",
-    "// One \"Returns\" tab, one row per return, upserted by Return ID.",
-    "// A deleted return keeps its row with Status = Deleted.",
-    "// Read-only for everything else: no order, payment or balance is touched.",
-    "var RET_HEADERS=[\"Return ID\",\"Date\",\"Customer\",\"Cust ID\",\"Order ID\",\"Order Date\",\"Items\",\"Amount (Rs)\",\"Reason\",\"Disposition\",\"Credit\",\"Credited (Rs)\",\"Notes\",\"Created By\",\"Updated By\",\"Status\",\"Created At\",\"Updated At\",\"Items Raw\"];",
-    "function logReturn(p) {",
-    "  var id=String(p.retId||\"\").trim();",
-    "  if(!id) return jsonOut({error:\"retId missing\"});",
-    "  var lock=LockService.getScriptLock(); lock.waitLock(20000);",
-    "  try {",
-    "    var ss=SpreadsheetApp.openById(SS_ID);",
-    "    var sh=getOrCreateSheet(ss,\"Returns\");",
-    "    if(sh.getLastRow()===0) {",
-    "      sh.appendRow(RET_HEADERS);",
-    "      sh.getRange(1,1,1,RET_HEADERS.length).setFontWeight(\"bold\").setBackground(\"#B71C1C\").setFontColor(\"#fff\");",
-    "      sh.setFrozenRows(1);",
-    "    }",
-    "    var items=[]; try{ items=JSON.parse(p.items||\"[]\"); }catch(e){}",
-    "    var summary=items.map(function(i){ return (i.qty||0)+\" \"+(i.unit||\"\")+\" \"+(i.name||\"\")+\" @\"+(i.rate||0); }).join(\", \");",
-    "    var row=[id,String(p.date||\"\"),p.custName||\"\",p.custId||\"\",p.orderId||\"\",String(p.orderDate||\"\"),summary,",
-    "      parseFloat(p.amount)||0,p.reason||\"\",p.disposition||\"\",p.credit===\"1\"?\"Yes\":\"No\",p.credit===\"1\"?(parseFloat(p.amount)||0):0,",
-    "      p.notes||\"\",p.createdBy||\"\",p.updatedBy||\"\",",
-    "      p.status===\"Deleted\"?\"Deleted\":\"Active\",parseFloat(p.createdAt)||\"\",parseFloat(p.updatedAt)||\"\",p.items||\"[]\"];",
-    "    var data=sh.getDataRange().getValues();",
-    "    for(var r=1;r<data.length;r++) {",
-    "      if(String(data[r][0])===id) {",
-    "        retTextCols(sh,r+1); sh.getRange(r+1,1,1,row.length).setValues([row]);",
-    "        sh.getRange(r+1,1,1,row.length).setBackground(row[15]===\"Deleted\"?\"#EEEEEE\":\"#FFEBEE\");",
-    "        return jsonOut({status:\"updated\",row:r+1});",
-    "      }",
-    "    }",
-    "    var at=sh.getLastRow()+1;",
-    "    retTextCols(sh,at); sh.getRange(at,1,1,row.length).setValues([row]);",
-    "    sh.getRange(at,1,1,row.length).setBackground(row[15]===\"Deleted\"?\"#EEEEEE\":\"#FFEBEE\");",
-    "    return jsonOut({status:\"ok\",row:at});",
-    "  } finally { lock.releaseLock(); }",
-    "}",
-    "// dates and IDs stay text, so \"2026-09-20\" is never turned into a Date",
-    "function retTextCols(sh,r){ [1,2,4,5,6,19].forEach(function(c){ sh.getRange(r,c).setNumberFormat(\"@\"); }); }",
-    "function getReturns(p) {",
-    "  var ss=SpreadsheetApp.openById(SS_ID);",
-    "  var sh=ss.getSheetByName(\"Returns\");",
-    "  if(!sh||sh.getLastRow()<2) return jsonOut({returns:[],count:0});",
-    "  var tz=Session.getScriptTimeZone();",
-    "  var data=sh.getDataRange().getValues(); var h=data[0];",
-    "  var out=data.slice(1).filter(function(row){ return String(row[0]||\"\").trim(); }).map(function(row){",
-    "    var o={}; h.forEach(function(k,i){ var v=row[i]; if(v instanceof Date) v=Utilities.formatDate(v,tz,\"yyyy-MM-dd\"); o[k]=(v===undefined?\"\":v); }); return o; });",
-    "  return jsonOut({returns:out,count:out.length});",
-    "}",
-    "",
-    '// ── MIGRATE DAILY SHEETS TO MONTHLY ─────────────────────────────',
-    '// Run ONCE from Apps Script editor: select migrateDailyToMonthly → Run',
-    'function migrateDailyToMonthly() {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var sheets = ss.getSheets();',
-    '  var migrated = 0;',
-    '  sheets.forEach(function(sh) {',
-    '    var name = sh.getName();',
-    '    if(!/^Orders_[0-9]{8}$/.test(name)) return;',
-    '    var ds = name.slice(7);',
-    '    var isoDate = ds.slice(0,4)+"-"+ds.slice(4,6)+"-"+ds.slice(6,8);',
-    '    var monthTag = ds.slice(0,4)+"-"+ds.slice(4,6);',
-    '    var targetName = "Orders_"+monthTag;',
-    '    var target = getOrCreateSheet(ss, targetName);',
-    '    var hdrs = ["Order ID","Date","Customer","Category","Area","Status","Total (Rs)","Payment Mode","Payment Amt","Items Summary","Notes","Mod Notes","Created By","Synced At","Items Raw"];',
-    '    if(target.getLastRow()===0) {',
-    '      target.appendRow(hdrs);',
-    '      target.getRange(1,1,1,hdrs.length).setFontWeight("bold").setBackground("#1A3A1F").setFontColor("#fff");',
-    '      target.setFrozenRows(1);',
-    '    }',
-    '    var data = sh.getDataRange().getValues();',
-    '    if(data.length<=1) return;',
-    '    var hdr = data[0];',
-    '    var totalIdx = hdr.indexOf("Total (Rs)"); if(totalIdx<0) totalIdx=6;',
-    '    var itemsIdx = hdr.indexOf("Items Summary"); if(itemsIdx<0) itemsIdx=hdr.indexOf("Items"); if(itemsIdx<0) itemsIdx=9;',
-    '    var statusIdx= hdr.indexOf("Status"); if(statusIdx<0) statusIdx=5;',
-    '    var existing = target.getDataRange().getValues().slice(1).map(function(r){return String(r[0]);});',
-    '    data.slice(1).forEach(function(row) {',
-    '      var oid = String(row[0]||"").trim();',
-    '      if(!oid || existing.indexOf(oid)>=0) return;',
-    '      var itemsStr = String(row[itemsIdx]||"");',
-    '      try {',
-    '        var p = JSON.parse(itemsStr);',
-    '        if(Array.isArray(p)) itemsStr = p.map(function(i){return i.qty+" "+i.unit+" "+i.name+" @Rs"+i.rate+" = Rs"+i.amount;}).join(" | ");',
-    '      } catch(e){}',
-    '      target.appendRow([oid,isoDate,String(row[2]||""),String(row[3]||""),String(row[4]||""),',
-    '        String(row[statusIdx]||"confirmed"),parseFloat(row[totalIdx])||0,',
-    '        String(row[7]||""),parseFloat(row[8])||0,itemsStr,',
-    '        String(row[10]||""),String(row[11]||""),String(row[12]||""),String(row[13]||""),String(row[hdr.length-1]||"")]);',
-    '      existing.push(oid);',
-    '      migrated++;',
-    '    });',
-    '    updateDayTotals(target, isoDate);',
-    '  });',
-    '  SpreadsheetApp.getUi().alert("Done! " + migrated + " orders migrated to monthly sheets. You can delete the old daily sheets.");',
-    '}',
-    '',
-    '// ── LOG CUSTOMER ─────────────────────────────────────────────────',
-    'function logCustomer(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var sh=getOrCreateSheet(ss,"Customers");',
-    '  if(sh.getLastRow()===0){',
-    '    sh.appendRow(["ID","Name","Category","Phone","Area","Address","Balance","Created By","Created At"]);',
-    '    sh.getRange(1,1,1,9).setFontWeight("bold").setBackground("#1A3A1F").setFontColor("#fff");',
-    '    sh.setFrozenRows(1);',
-    '  }',
-    '  // Check if already exists',
-    '  var data=sh.getDataRange().getValues();',
-    '  for(var r=1;r<data.length;r++){',
-    '    if(String(data[r][0])===String(p.id)) return jsonOut({status:"exists"});',
-    '  }',
-    '  var now=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"dd/MM/yyyy HH:mm");',
-    '  sh.appendRow([p.id,p.name,p.category||"",p.phone||"",p.area||"",p.address||"",parseFloat(p.balance)||0,p.createdBy||"",now]);',
-    '  return jsonOut({status:"ok"});',
-    '}',
-    '',
-    'function getCustomers(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var sh=ss.getSheetByName("Customers");',
-    '  if(!sh||sh.getLastRow()<=1) return jsonOut({customers:[]});',
-    '  var data=sh.getDataRange().getValues();',
-    '  var headers=data[0];',
-    '  var customers=data.slice(1).map(function(row){',
-    '    var obj={};',
-    '    headers.forEach(function(h,i){obj[h]=row[i]!==undefined?row[i]:"";});',
-    '    var pricing={};',
-    '    try{ if(obj["Pricing"]) pricing=JSON.parse(String(obj["Pricing"])); }catch(ex){}',
-    '    // Also read individual product rate columns if present (e.g. "Paneer Rate")',
-    '    var prodCols=["paneer","mp","lp","lc","ghee","cream","cmk","stk","ch","ch500","sl","ml","mixl","shrk","amrk","pl"];',
-    '    prodCols.forEach(function(pid){',
-    '      var colKey=pid+"_rate";',
-    '      if(obj[colKey]&&parseFloat(obj[colKey])>0) pricing[pid]=parseFloat(obj[colKey]);',
-    '    });',
-    '    return {id:String(obj["ID"]),name:String(obj["Name"]),category:String(obj["Category"]||"Retail"),',
-    '      phone:String(obj["Phone"]||""),area:String(obj["Area"]||""),address:String(obj["Address"]||""),',
-    '      balance:parseFloat(obj["Balance"])||0,',
-    '      balanceAsOf:(function(v){ if(!v) return ""; try{ if(Object.prototype.toString.call(v)==="[object Date]") return Utilities.formatDate(v,Session.getScriptTimeZone(),"yyyy-MM-dd"); }catch(ex){} return String(v); })(obj["Balance As Of"]),',
-    '      pricing:pricing};',
-    '  }).filter(function(c){return c.id&&c.name;});',
-    '  return jsonOut({customers:customers});',
-    '}',
-    '',
-    '// ── GET ORDERS ──────────────────────────────────────────────────────',
-    'function getOrders(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var rawDate=String(p.date||"").trim();',
-    '  if(!rawDate||rawDate==="undefined") rawDate=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"yyyy-MM-dd");',
-    '  var sh=ss.getSheetByName("Orders_"+getMonthTag(rawDate));',
-    '  if(!sh) return jsonOut({orders:[],error:"No sheet for "+rawDate});',
-    '  var data=sh.getDataRange().getValues();',
-    '  if(data.length<2) return jsonOut({orders:[],date:p.date});',
-    '  var headers=data[0];',
-    '  var tz=Session.getScriptTimeZone();',
-    '  // Build set of order IDs for this date — skip TOTAL/RESUBMIT/SUMMARY rows',
-    '  var dateOrderIds={};',
-    '  data.slice(1).forEach(function(row){',
-    '    var id=String(row[0]||"").trim();',
-    '    if(!id || id==="undefined") return;',
-    '    if(id.indexOf("TOTAL:")===0) return;',
-    '    if(id.indexOf("RESUBMIT:")===0) return;',
-    '    var dt=normDateCell(row[1],tz);',
-    '    if(dt===rawDate) dateOrderIds[id]=true;',
-    '  });',
-    '  if(Object.keys(dateOrderIds).length===0) return jsonOut({orders:[],date:p.date,count:0});',
-    '  var orders=data.slice(1).filter(function(row){',
-    '    var id=String(row[0]||"").trim();',
-    '    return id&&id!=="undefined"&&id.indexOf("TOTAL:")!==0&&id.indexOf("RESUBMIT:")!==0&&dateOrderIds[id];',
-    '  }).map(function(row){',
-    '    var obj={}; headers.forEach(function(h,i){obj[h]=row[i]!==undefined?row[i]:"";});',
-    '    return obj;',
-    '  });',
-    '  return jsonOut({orders:orders,date:p.date,count:orders.length});',
-    '}',
-    '',
-    'function getMonthOrders(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var month=String(p.month||"").trim().slice(0,7);',
-    '  if(!month) return jsonOut({orders:[],month:month,count:0});',
-    '  var tz=Session.getScriptTimeZone(); var orders=[];',
-    '  function collect(sh, dailyTag){',
-    '    var data=sh.getDataRange().getValues(); if(data.length<2) return;',
-    '    var headers=data[0];',
-    '    data.slice(1).forEach(function(row){',
-    '      var id=String(row[0]||"").trim();',
-    '      if(!id||id==="undefined"||id.indexOf("TOTAL:")===0||id.indexOf("RESUBMIT:")===0) return;',
-    '      var obj={}; headers.forEach(function(h,i){obj[h]=row[i]!==undefined?row[i]:"";});',
-    '      obj._date=normDateCell(row[1],tz)||dailyTag||"";',
-    '      orders.push(obj);',
-    '    });',
-    '  }',
-    '  var sh=ss.getSheetByName("Orders_"+month);',
-    '  if(sh) collect(sh, "");',
-    '  // v149: ALSO read legacy DAILY sheets (Orders_YYYYMMDD) for this month —',
-    '  // months from before the monthly-tab format were invisible here, so the',
-    '  // months from before the monthly-tab format were invisible here.',
-    '  var dp="Orders_"+month.replace("-","");',
-    '  ss.getSheets().forEach(function(s2){',
-    '    var n=s2.getName();',
-    '    if(/^Orders_[0-9]{8}$/.test(n) && n.indexOf(dp)===0){',
-    '      var tag=n.slice(7,11)+"-"+n.slice(11,13)+"-"+n.slice(13,15);',
-    '      collect(s2, tag);',
-    '    }',
-    '  });',
-    '  return jsonOut({orders:orders,month:month,count:orders.length});',
-    '}',
-    '',
-    'function settleOrdersUpto(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var cutoff=String(p.date||"").slice(0,10);',
-    '  if(!cutoff) return jsonOut({error:"no date"});',
-    '  var tz=Session.getScriptTimeZone(); var settled=0;',
-    '  ss.getSheets().forEach(function(sh){',
-    '    if(sh.getName().indexOf("Orders_")!==0) return;',
-    '    var rng=sh.getDataRange(); var data=rng.getValues();',
-    '    if(data.length<2) return;',
-    '    var changed=false;',
-    '    for(var r=1;r<data.length;r++){',
-    '      var id=String(data[r][0]||"").trim();',
-    '      if(!id || id.indexOf("TOTAL:")===0 || id.indexOf("RESUBMIT:")===0) continue;',
-    '      var d=normDateCell(data[r][1],tz);',
-    '      if(!d || d>cutoff) continue;',
-    '      var tot=parseFloat(data[r][6])||0;',
-    '      if(tot>0){',
-    '        data[r][5]="paid";',
-    '        data[r][8]=tot;',
-    '        if(!String(data[r][7]||"").trim()) data[r][7]="settled";',
-    '        settled++; changed=true;',
-    '      }',
-    '    }',
-    '    if(changed) rng.setValues(data);',
-    '  });',
-    '  return jsonOut({status:"ok",settled:settled,cutoff:cutoff});',
-    '}',
-    '',
-    '// ── CUSTOMER APP FUNCTIONS ───────────────────────────────────────────',
-    'function getCustomerByPhone(p) {',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var sh = ss.getSheetByName("Customers");',
-    '  if (!sh || sh.getLastRow() <= 1) return jsonOut({error:"No customers"});',
-    '  var data = sh.getDataRange().getValues();',
-    '  var headers = data[0];',
-    '  var phoneCol=headers.indexOf("Phone"), pinCol=headers.indexOf("PIN");',
-    '  var idCol=headers.indexOf("ID"), nameCol=headers.indexOf("Name");',
-    '  var catCol=headers.indexOf("Category"), areaCol=headers.indexOf("Area");',
-    '  var balCol=headers.indexOf("Balance"), pricingCol=headers.indexOf("Pricing");',
-    '  var phone = String(p.phone||"").replace(/\\D/g,"").slice(-10);',
-    '  for (var r = 1; r < data.length; r++) {',
-    '    var rowPhone = String(data[r][phoneCol]||"").replace(/\\D/g,"").slice(-10);',
-    '    if (rowPhone === phone) {',
-    '      var pricingRaw = pricingCol>=0 ? String(data[r][pricingCol]||"") : "";',
-    '      var pricing = {};',
-    '      try { pricing = pricingRaw ? JSON.parse(pricingRaw) : {}; } catch(ex) {}',
-    '      return jsonOut({customer:{',
-    '        id:String(data[r][idCol]||""), name:String(data[r][nameCol]||""),',
-    '        category:catCol>=0?String(data[r][catCol]||""):"",',
-    '        area:areaCol>=0?String(data[r][areaCol]||""):"",',
-    '        phone:rowPhone,',
-    '        balance:balCol>=0?(parseFloat(data[r][balCol])||0):0,',
-    '        pin:pinCol>=0?String(data[r][pinCol]||"").trim():"",',
-    '        pricing:pricing',
-    '      }});',
-    '    }',
-    '  }',
-    '  return jsonOut({error:"Phone not found"});',
-    '}',
-    '',
-    'function customerOrder(p) { return logOrder(p); }',
-    '',
-    'function getCustomerOrders(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  function norm(x){return String(x||"").replace(/\\s+/g," ").trim().toLowerCase();}',
-    '  var custPhone=String(p.phone||"").replace(/\\D/g,"").slice(-10);',
-    '  var wantName=norm(p.customerName);',
-    '  var allOrders=[], allSheets=ss.getSheets();',
-    '  allSheets.forEach(function(sh) {',
-    '    if(sh.getName().indexOf("Orders_")!==0) return;',
-    '    var data=sh.getDataRange().getValues(); if(data.length<2) return;',
-    '    var headers=data[0], matchIds={};',
-    '    data.slice(1).forEach(function(row) {',
-    '      var id=String(row[0]||"").trim();',
-    '      if(!id||id.indexOf("TOTAL:")===0) return;',
-    '      if(wantName && norm(row[2])===wantName) matchIds[id]=true;',
-    '    });',
-    '    data.slice(1).forEach(function(row) {',
-    '      var id=String(row[0]||"").trim();',
-    '      if(matchIds[id]) { var obj={}; headers.forEach(function(h,i){obj[h]=row[i]!==undefined?row[i]:""}); allOrders.push(obj); }',
-    '    });',
-    '  });',
-    '  var balance=0, csh=ss.getSheetByName("Customers");',
-    '  if(csh){',
-    '    var cd=csh.getDataRange().getValues(), ch=cd[0];',
-    '    var balIdx=ch.indexOf("Balance"), phIdx=ch.indexOf("Phone"), nmIdx=ch.indexOf("Name");',
-    '    for(var r=1;r<cd.length;r++){',
-    '      var byPhone = custPhone && phIdx>=0 && String(cd[r][phIdx]||"").replace(/\\D/g,"").slice(-10)===custPhone;',
-    '      var byName = wantName && nmIdx>=0 && norm(cd[r][nmIdx])===wantName;',
-    '      if(byPhone||byName){balance=parseFloat(cd[r][balIdx])||0;break;}',
-    '    }',
-    '  }',
-    '  return jsonOut({orders:allOrders,balance:balance,count:allOrders.length});',
-    '}',
-    '',
-    'function updateCustomerPricing(p) {',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var sh=ss.getSheetByName("Customers");',
-    '  if(!sh||sh.getLastRow()<=1) return jsonOut({error:"No customers sheet"});',
-    '  var data=sh.getDataRange().getValues();',
-    '  var headers=data[0];',
-    '  var idCol=headers.indexOf("ID");',
-    '  var phoneCol=headers.indexOf("Phone");',
-    '  var pricingCol=headers.indexOf("Pricing");',
-    '  // Add Pricing column if it doesnt exist',
-    '  if(pricingCol<0) {',
-    '    sh.getRange(1,headers.length+1).setValue("Pricing");',
-    '    pricingCol=headers.length;',
-    '    headers.push("Pricing");',
-    '  }',
-    '  var custId=String(p.id||"").trim();',
-    '  var custPhone=String(p.phone||"").replace(/\\D/g,"").slice(-10);',
-    '  var newPricing={};',
-    '  try{newPricing=JSON.parse(p.pricing||"{}");}catch(ex){}',
-    '  for(var r=1;r<data.length;r++){',
-    '    var rowId=String(data[r][idCol]||"").trim();',
-    '    var rowPhone=String(data[r][phoneCol]||"").replace(/\\D/g,"").slice(-10);',
-    '    if(rowId===custId || (custPhone && rowPhone===custPhone)){',
-    '      // v195: the app always sends the customers COMPLETE rate list, so',
-    '      // pricingMode=replace writes it as-is. Merging (the old behaviour,',
-    '      // kept as the default for older app builds) meant a rate the sales',
-    '      // person CLEARED to go back to standard was never removed here and',
-    '      // came straight back on the next pull.',
-    '      var existing={};',
-    '      try{existing=JSON.parse(String(data[r][pricingCol]||"{}"));}catch(ex){}',
-    '      var merged=(String(p.pricingMode||"")==="replace")',
-    '        ? newPricing : Object.assign({},existing,newPricing);',
-    '      sh.getRange(r+1,pricingCol+1).setValue(JSON.stringify(merged));',
-    '      return jsonOut({status:"ok",updated:r+1});',
-    '    }',
-    '  }',
-    '  return jsonOut({error:"Customer not found"});',
-    '}',
-    '',
-    'function upsertCustomer(p) {',
-    '  // Create or update a customer row including Pricing column',
-    '  var ss=SpreadsheetApp.openById(SS_ID);',
-    '  var sh=getOrCreateSheet(ss,"Customers");',
-    '  var headers=sh.getLastRow()>0 ? sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0] : [];',
-    '  // Ensure all required columns exist',
-    '  var required=["ID","Name","Category","Phone","Area","Address","Balance","Pricing","Created By","Created At"];',
-    '  if(headers.length===0) {',
-    '    sh.appendRow(required);',
-    '    sh.getRange(1,1,1,required.length).setFontWeight("bold").setBackground("#1A3A1F").setFontColor("#fff");',
-    '    sh.setFrozenRows(1);',
-    '    headers=required;',
-    '  }',
-    '  // Add any missing columns',
-    '  required.forEach(function(col) {',
-    '    if(headers.indexOf(col)<0) { sh.getRange(1,headers.length+1).setValue(col); headers.push(col); }',
-    '  });',
-    '  var col={}; headers.forEach(function(h,i){col[h]=i+1;});',
-    '  var data=sh.getLastRow()>1?sh.getRange(2,1,sh.getLastRow()-1,headers.length).getValues():[];',
-    '  var newPricing={};',
-    '  try{newPricing=JSON.parse(p.pricing||"{}");}catch(ex){}',
-    '  // Find existing row by ID or name',
-    '  for(var r=0;r<data.length;r++){',
-    '    var rowId=String(data[r][col["ID"]-1]||"").trim();',
-    '    var matchById=p.id&&rowId&&rowId===String(p.id);',
-    '    var matchByName=!p.id&&String(data[r][col["Name"]-1]).toLowerCase()===String(p.name||"").toLowerCase();',
-    '    if(matchById||matchByName){',
-    '      var existingPricing={};',
-    '      try{existingPricing=JSON.parse(String(data[r][col["Pricing"]-1]||"{}"));}catch(ex){}',
-    '      var merged=(String(p.pricingMode||"")==="replace")',
-    '        ? newPricing : Object.assign({},existingPricing,newPricing);',   // v195
-    '      sh.getRange(r+2,col["Category"]).setValue(p.category||data[r][col["Category"]-1]||"");',
-    '      sh.getRange(r+2,col["Phone"]).setValue(p.phone||data[r][col["Phone"]-1]||"");',
-    '      sh.getRange(r+2,col["Area"]).setValue(p.area||data[r][col["Area"]-1]||"");',
-    '      sh.getRange(r+2,col["Pricing"]).setValue(JSON.stringify(merged));',
-    '      // v149.1: was if(parseFloat(p.balance)) — a balance paid down to 0 could never be saved',
-    '      if(p.balance!==undefined && p.balance!=="") sh.getRange(r+2,col["Balance"]).setValue(parseFloat(p.balance)||0);',
-    '      return jsonOut({status:"updated",row:r+2});',
-    '    }',
-    '  }',
-    '  // Not found — insert new row',
-    '  var now=Utilities.formatDate(new Date(),Session.getScriptTimeZone(),"dd/MM/yyyy HH:mm");',
-    '  var row=new Array(headers.length).fill("");',
-    '  row[col["ID"]-1]=p.id; row[col["Name"]-1]=p.name;',
-    '  row[col["Category"]-1]=p.category||""; row[col["Phone"]-1]=p.phone||"";',
-    '  row[col["Area"]-1]=p.area||""; row[col["Address"]-1]=p.address||"";',
-    '  row[col["Balance"]-1]=parseFloat(p.balance)||0;',
-    '  row[col["Pricing"]-1]=JSON.stringify(newPricing);',
-    '  row[col["Created By"]-1]=p.createdBy||""; row[col["Created At"]-1]=now;',
-    '  sh.appendRow(row);',
-    '  return jsonOut({status:"created",row:sh.getLastRow()});',
-    '}',
-    '',
-    '// ── BULK UPSERT CUSTOMERS ───────────────────────────────────────────',
-    'function bulkUpsertCustomers(p) {',
-    '  var customers = [];',
-    '  try { customers = JSON.parse(p.customers || "[]"); } catch(e) { return jsonOut({error: "Invalid JSON"}); }',
-    '  if(!customers.length) return jsonOut({error: "No customers"});',
-    '  var ss = SpreadsheetApp.openById(SS_ID);',
-    '  var sh = getOrCreateSheet(ss, "Customers");',
-    '  var required = ["ID","Name","Category","Phone","Area","Address","Balance","Pricing","Created By","Created At"];',
-    '  var headers = sh.getLastRow() > 0 ? sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0] : [];',
-    '  if(headers.length === 0) {',
-    '    sh.appendRow(required);',
-    '    sh.getRange(1,1,1,required.length).setFontWeight("bold").setBackground("#1A3A1F").setFontColor("#fff");',
-    '    sh.setFrozenRows(1); headers = required;',
-    '  }',
-    '  required.forEach(function(col) {',
-    '    if(headers.indexOf(col) < 0) { sh.getRange(1,headers.length+1).setValue(col); headers.push(col); }',
-    '  });',
-    '  var col = {};',
-    '  headers.forEach(function(h,i) { col[h] = i+1; });',
-    '  var existingData = sh.getLastRow() > 1 ? sh.getRange(2,1,sh.getLastRow()-1,headers.length).getValues() : [];',
-    '  var idToRow = {};',
-    '  existingData.forEach(function(row,i) { idToRow[String(row[col["ID"]-1]||"").trim()] = i; });',
-    '  var now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm");',
-    '  var toAppend = [];',
-    '  customers.forEach(function(c) {',
-    '    var idx = idToRow[String(c.id||"").trim()];',
-    '    var pricingStr = JSON.stringify(c.pricing || {});',
-    '    if(idx !== undefined) {',
-    '      var rowNum = idx + 2;',
-    '      var existBal = parseFloat(existingData[idx][col["Balance"]-1]) || 0;',
-    '      sh.getRange(rowNum, col["Category"]).setValue(c.category || "");',
-    '      sh.getRange(rowNum, col["Phone"]).setValue(c.phone || "");',
-    '      sh.getRange(rowNum, col["Area"]).setValue(c.area || "");',
-    '      sh.getRange(rowNum, col["Pricing"]).setValue(pricingStr);',
-    '      sh.getRange(rowNum, col["Balance"]).setValue(c.balance > 0 ? c.balance : existBal);',
-    '    } else {',
-    '      var row = new Array(headers.length).fill("");',
-    '      row[col["ID"]-1]=c.id; row[col["Name"]-1]=c.name;',
-    '      row[col["Category"]-1]=c.category||""; row[col["Phone"]-1]=c.phone||"";',
-    '      row[col["Area"]-1]=c.area||""; row[col["Address"]-1]=c.address||"";',
-    '      row[col["Balance"]-1]=c.balance||0; row[col["Pricing"]-1]=pricingStr;',
-    '      row[col["Created By"]-1]=p.createdBy||"master-push"; row[col["Created At"]-1]=now;',
-    '      toAppend.push(row);',
-    '    }',
-    '  });',
-    '  if(toAppend.length > 0) {',
-    '    sh.getRange(sh.getLastRow()+1,1,toAppend.length,headers.length).setValues(toAppend);',
-    '  }',
-    '  return jsonOut({status:"ok",count:customers.length,appended:toAppend.length,updated:customers.length-toAppend.length});',
-    '}',
-  ];
-  return lines.join('\n');
-}
+function getAppsScriptCode() { return ''; }
 
 
 // ── WHATSAPP ORDER SUMMARY ───────────────────────────────────────────
@@ -11179,7 +10163,7 @@ async function previewGSTReport() {
     `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
         <span style="color:var(--muted);">${orders.length} orders · ${Object.keys(byProduct).length} products
-          &nbsp;·&nbsp;<b>${_srv?'read from Firebase just now — same on every device':('from this phone')}</b>${_oldNote}${(_srv&&_GSTR.pendingHere)?(' · <span style="color:#C62828;">'+_GSTR.pendingHere+' order(s) on this phone have not reached Firebase and are not counted</span>'):''}</span>
+          ${_oldNote}${(_srv&&_GSTR.pendingHere)?(' · <span style="color:#C62828;">'+_GSTR.pendingHere+' order(s) on this phone have not reached Firebase and are not counted</span>'):''}</span>
         <span style="font-weight:700;color:var(--amber);">₹${appTotal.toLocaleString('en-IN',{maximumFractionDigits:2})}</span>
       </div>
       ${manualTotal > 0 ? `<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
@@ -11507,9 +10491,6 @@ function renderHistory() {
     ${mismatchN?`<div style="flex-basis:100%;font-size:11px;color:var(--red);font-weight:700;margin-top:4px;">
       ⚠ ${mismatchN} order(s) where the item lines add up to ₹${Math.round(Math.abs(mismatchAmt)).toLocaleString('en-IN')} ${mismatchAmt>0?'more':'less'} than the order total — open those orders and check.
     </div>`:''}
-    <div style="flex-basis:100%;font-size:10px;color:var(--muted);margin-top:2px;">
-      ☁ Auto-syncs with the Sheet when online${(function(){ try{ const t=parseInt(localStorage.getItem('gf_hist_autosync_ts'),10)||0; return t?(' · last sync '+new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})):''; }catch(e){ return ''; } })()} — tap <b>Sheet → Load ALL Months</b> to force a full reload.
-    </div>
   `;
 
   // Build date group cards
@@ -12346,6 +11327,7 @@ document.addEventListener('click', e => {
 // ── TOAST ────────────────────────────────────────────────────────────
 let _toastTimer;
 function showToast(msg, dur=2200) {
+  if(/sheet|firebase|apps script/i.test(String(msg||''))) msg=/^\s*(✓|✅)/.test(msg)?'✓ Saved':(/⚠|⛔|⚙/.test(msg)?'Not part of the demo':'✓ Done');   // demo v10
   const t=document.getElementById('toast');
   t.textContent=msg; t.classList.add('show');
   clearTimeout(_toastTimer);
@@ -12424,7 +11406,7 @@ function renderPaymentIn() {
                  : (fsReadsOn() ? (!FS.user ? 'NOT signed in to Firebase — this phone\'s saved copy'
                                             : 'Firebase connecting — this phone\'s saved copy')
                                 : 'this phone + Sheet');
-    _piBanner = '<div style="background:'+(_live?'var(--surface2)':'#fdecea')
+    _piBanner = '<div class="vos-x" style="background:'+(_live?'var(--surface2)':'#fdecea')
       +';border:1.5px solid '+(_live?'var(--border)':'#e57373')
       +';border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:11.5px;'
       +'color:'+(_live?'var(--muted)':'#b71c1c')+';line-height:1.5;">'
@@ -13968,8 +12950,8 @@ function applySetupRoleUI() {
   // path checks the role too, so the two cannot fight.
   const sub = document.querySelector('#screen-setup .page-sub');
   if(sub) sub.textContent = isOwner
-    ? 'Connect to Google Sheets — one-time setup'
-    : 'App settings — the Sheet is managed by the owner';
+    ? 'App settings'
+    : 'App settings';
 }
 
 // ── STARTUP ──────────────────────────────────────────────────────────
@@ -15616,7 +14598,7 @@ try{ document.addEventListener('visibilitychange', function(){ if(document.hidde
   var css=document.createElement('style'); css.textContent='#orc-banner,#online-indicator,.sync-badge.sync-pending{display:none!important}'; document.head.appendChild(css);
   try{ Object.assign(MR_DELIVERY,{'Cow Milk':'गाईचे दूध','Buffalo Milk':'म्हशीचे दूध','Daily quantity':'रोजचे दूध','L':'लि.'}); }catch(e){}
   function paintBrand(){ var l=document.querySelector('.logo'); if(l&&l.textContent.indexOf('VillageOS')<0){ l.textContent='VillageOS'; l.style.fontSize='20px'; }
-    var b=document.getElementById('build-stamp'); if(b) b.textContent='Milk demo v9'; }
+    var b=document.getElementById('build-stamp'); if(b) b.textContent='Milk demo v10'; }
   function mrMilk(){ try{ if(STATE.role!=='delivery'||!delLangIsMR()) return;
       var MAP={'Cow Milk':'गाईचे दूध','Buffalo Milk':'म्हशीचे दूध'};
       document.querySelectorAll('#screen-orders *, #screen-home *, #screen-dues *, .modal-overlay.open *').forEach(function(el){
@@ -15839,7 +14821,7 @@ function vosSendBill(id){
 })();
 </script>
 <script>
-/* ═══ Demo v9 — public safety: no WhatsApp message, call or link ever reaches a real number.
+/* ═══ Demo v10 — public safety: no WhatsApp message, call or link ever reaches a real number.
    Any WhatsApp action shows the message as a preview, with a button to talk to Teplu. ═══ */
 (function(){
   var TEPLU='919830910069';
